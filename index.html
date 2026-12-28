@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agrupación Eva Perón</title>
-<meta name="description" content="Agrupación Eva Perón: misión, visión, encuentros y galería de nuestra historia.">
+<meta name="description" content="Agrupación Eva Perón: misión, visión y encuentros.">
 <meta property="og:title" content="Agrupación Eva Perón">
-<meta property="og:image" content="https://picsum.photos/seed/ep-og/1200/630">
+<meta property="og:image" content="assets/img/multitud.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link href="assets/css/style.css" rel="stylesheet">
 </head>
 <body class="bg-stone-50 font-body text-slate-800 antialiased">
@@ -28,8 +28,8 @@
   <a class="brand" href="#inicio"><img class="brand-logo" src="assets/img/Eva%20Peron%20negro.png" alt="">Agrupación Eva Perón</a>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <nav id="menu">
-    <a href="#nosotros">Nosotros</a><a href="#mision-vision">Misión y visión</a><a href="#encuentros">Encuentros</a>
-    <a href="#galeria">Galería</a><a class="btn" href="#sumate">Sumate</a>
+    <a href="#nosotros">Nosotros</a><a href="#mision-vision">Misión y visión</a><a href="#encuentros">Encuentros</a><a href="#territorio">Territorio</a>
+    <a class="btn" href="#sumate">Sumate</a>
   </nav>
 </div></header>
 
@@ -37,7 +37,7 @@
 <section class="hero" id="inicio">
   <div class="slide active" style="--img:url(../img/DJI_0027.JPG)"><div class="wrap"><h1>Memoria, justicia y futuro.</h1><p>Construimos una patria con oportunidades para todos y todas.</p><a class="btn" href="#sumate">Sumate a la agrupación</a></div></div>
   <div class="slide" style="--img:url(../img/jovenes.jpg)"><div class="wrap"><h1>Donde hay una necesidad, nace un derecho.</h1><p>Trabajo territorial en cada barrio.</p><a class="btn" href="#encuentros">Ver próximos encuentros</a></div></div>
-  <div class="slide" style="--img:url(../img/DJI_0096.JPG)"><div class="wrap"><h1>La patria es el otro.</h1><p>Organización, participación y compromiso.</p><a class="btn" href="#galeria">Mirá nuestra historia</a></div></div>
+  <div class="slide" style="--img:url(../img/DJI_0096.JPG)"><div class="wrap"><h1>La patria es el otro.</h1><p>Organización, participación y compromiso.</p><a class="btn" href="#nosotros">Mirá nuestra historia</a></div></div>
   <div class="dots" id="dots"></div>
 </section>
 
@@ -69,10 +69,18 @@
 
 <section class="sec" id="encuentros"><div class="wrap">
   <h2 class="center">Eventos</h2>
-  <div class="grid3">
-    <article class="event"><img src="assets/img/plenario-makalle.jpeg" alt="2026 - Makalle, Chaco" loading="lazy"><div><small>2026 - Makalle, Chaco</small><h3>Plenario Federal MDF</h3><p>Encuentro militante, planificación con referentes de cada barrio.</p></article>
-    <article class="event"><img src="assets/img/plenario-mdf.jpeg" alt="2026 - Avellaneda, Bs.As" loading="lazy"><div><small>2026 - Avellaneda, Bs.As</small><h3>Plenario Federal MDF</h3><p>Plenario Federal MDF - Axel Kicillof.</p></article>
-    <article class="event"><img src="assets/img/san-martin-2026.webp" alt="2026 - San Martin, Chaco" loading="lazy"><div><small>2026 - San Martin, Chaco</small><h3>Encuentro Militante</h3><p>Encuentro Militante con Referentes de diferentes Espacios y Localidades </p></article>
+  <div class="events-carousel" aria-label="Eventos y encuentros">
+    <div class="events-track" id="events-track">
+      <article class="event"><img src="assets/img/plenario-makalle.jpeg" alt="Plenario Federal MDF en Makalle, Chaco" loading="lazy"><div><small>2026 - Makalle, Chaco</small><h3>Plenario Federal MDF</h3></div></article>
+      <article class="event"><img src="assets/img/plenario-mdf.jpeg" alt="Plenario Federal MDF en Avellaneda, Buenos Aires" loading="lazy"><div><small>2026 - Avellaneda, Bs.As</small><h3>Plenario Federal MDF</h3></div></article>
+      <article class="event"><img src="assets/img/san-martin-2026.webp" alt="Encuentro militante en San Martín, Chaco" loading="lazy"><div><small>2026 - San Martin, Chaco</small><h3>Encuentro Militante</h3></div></article>
+      <article class="event"><img src="assets/img/lealtad.jpeg" alt="Lealtad al Pueblo en Buenos Aires" loading="lazy"><div><small>2025 - Buenos Aires</small><h3>Lealtad al Pueblo</h3></div></article>
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button id="events-prev" class="carousel-arrow" type="button" aria-label="Ver eventos anteriores" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <span id="events-page" class="carousel-page" aria-live="polite"></span>
+    <button id="events-next" class="carousel-arrow" type="button" aria-label="Ver eventos siguientes" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
   </div>
 </div></section>
 
@@ -83,23 +91,30 @@
   <div><b class="counter" data-n="10">0</b><span>Años de trabajo</span></div>
 </div></section>
 
-<section class="sec" id="galeria"><div class="wrap">
-  <h2 class="center">Galería</h2>
-  <p class="center lead">Recorré nuestra historia en orden cronológico.</p>
-  <div id="years-nav" class="years-nav"></div>
-  <div id="timeline" class="timeline" aria-live="polite"><p class="muted">Cargando galería…</p></div>
-  <div class="carousel-controls">
-    <button id="gallery-prev" class="carousel-arrow" type="button" aria-label="Ver imágenes anteriores" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-    <span id="gallery-page" class="carousel-page" aria-live="polite"></span>
-    <button id="gallery-next" class="carousel-arrow" type="button" aria-label="Ver imágenes siguientes" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+<section class="sec" id="territorio"><div class="wrap">
+  <h2 class="center">Territorio</h2>
+  <div class="territory-layout">
+    <aside class="territory-sidebar" aria-label="Localidades del Chaco">
+      <div class="territory-sidebar-head">
+        <h3>Localidades</h3>
+        <button id="toggle-localidades" class="territory-toggle" type="button" aria-expanded="false" aria-controls="filters-panel">Filtrar</button>
+      </div>
+      <div id="filters-panel" class="territory-panel">
+        <input id="localidad-search" class="territory-search" type="search" maxlength="80" placeholder="Buscar localidad..." aria-label="Buscar localidad">
+        <ul id="localidad-list" class="territory-list"></ul>
+      </div>
+    </aside>
+    <div class="territory-map-shell">
+      <div id="territory-map" class="territory-map" aria-label="Mapa del Chaco con localidades"></div>
+    </div>
   </div>
 </div></section>
 
 <section class="join" id="sumate"><div class="wrap">
   <h2>Sumate como voluntario o voluntaria</h2>
-  <form id="join-form" novalidate>
-    <input name="nombre" placeholder="Nombre y apellido" required aria-label="Nombre y apellido">
-    <input name="contacto" type="text" placeholder="WhatsApp o e-mail" required aria-label="WhatsApp o e-mail">
+  <form id="join-form">
+    <input name="nombre" type="text" maxlength="80" autocomplete="name" placeholder="Nombre y apellido" required aria-label="Nombre y apellido">
+    <input name="contacto" type="text" maxlength="120" placeholder="WhatsApp o e-mail" required aria-label="WhatsApp o e-mail">
     <button class="btn" type="submit">Quiero sumarme</button>
   </form>
   <p id="join-msg" role="status"></p>
@@ -108,14 +123,15 @@
 
 <footer><div class="wrap grid3">
   <div><h4>Agrupación Eva Perón</h4><p>Referente Chaco, Cristian Peralta.</p></div>
-  <div><h4>Secciones</h4><a href="#nosotros">Nosotros</a><a href="#mision-vision">Misión y visión</a><a href="#galeria">Galería</a></div>
-  <div><h4>Novedades por e-mail</h4><form class="mini" onsubmit="event.preventDefault();this.reset();alert('¡Gracias por suscribirte!')"><input type="email" placeholder="Tu e-mail" required aria-label="E-mail"><button class="btn">Suscribirme</button></form></div>
+  <div><h4>Secciones</h4><a href="#nosotros">Nosotros</a><a href="#mision-vision">Misión y visión</a></div>
+  <div><h4>Novedades por e-mail</h4><form id="newsletter-form" class="mini"><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="Tu e-mail" required aria-label="E-mail"><button class="btn" type="submit">Suscribirme</button></form><p id="newsletter-msg" role="status"></p></div>
 </div><p class="copy">© 2026 Agrupación Eva Perón. Todos los derechos reservados.</p></footer>
 
 <a href="#inicio" id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up"></i></a>
 
-<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="assets/js/main.js"></script>
-<script src="assets/js/galeria.js"></script>
+<script src="assets/js/eventos.js"></script>
+<script src="assets/js/territorio.js"></script>
 </body>
 </html>

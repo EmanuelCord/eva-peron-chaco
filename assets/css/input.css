@@ -263,6 +263,18 @@
     @apply overflow-hidden rounded-2xl bg-white shadow-lg shadow-navy/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl;
   }
 
+  .events-carousel {
+    @apply overflow-hidden;
+  }
+
+  .events-track {
+    @apply flex gap-6 transition-transform duration-500;
+  }
+
+  .events-track .event {
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+  }
+
   .event img {
     @apply aspect-[4/3] w-full object-cover;
   }
@@ -297,7 +309,7 @@
 
   .counters {
     @apply bg-cover bg-center py-14 text-center text-white;
-    background-image: linear-gradient(rgb(18 48 79 / 94%), rgb(18 48 79 / 94%)), url(https://picsum.photos/seed/ep-count/1600/600);
+    background-image: linear-gradient(rgb(18 48 79 / 94%), rgb(18 48 79 / 94%)), url(../img/multitud.jpg);
   }
 
   .counters b {
@@ -308,24 +320,20 @@
     @apply text-sm font-medium text-blue-100 sm:text-base;
   }
 
-  .years-nav {
-    @apply sticky top-[76px] z-10 mb-8 flex flex-wrap justify-center gap-2 bg-stone-50/95 py-4 backdrop-blur;
-  }
-
-  .year-btn {
-    @apply cursor-pointer rounded-full border border-blue/30 bg-white px-5 py-2 font-semibold text-navy transition hover:border-blue hover:bg-blue hover:text-white;
-  }
-
-  .year-btn.active {
-    @apply border-blue bg-blue text-white;
-  }
-
   .timeline {
     @apply min-h-64;
   }
 
-  .year-grid {
-    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3;
+  .gallery-track {
+    @apply flex gap-4 transition-transform duration-500;
+  }
+
+  .gallery-track .gallery-item {
+    flex: 0 0 calc((100% - 4rem) / 5);
+  }
+
+  .gallery-item .caption {
+    @apply translate-y-0;
   }
 
   .carousel-controls {
@@ -366,6 +374,71 @@
 
   .play {
     @apply absolute inset-0 grid place-items-center bg-black/20 text-3xl text-white;
+  }
+
+  .territory-layout {
+    @apply grid grid-cols-1 gap-4 lg:h-[560px] lg:grid-cols-[minmax(0,1fr)_320px];
+  }
+
+  .territory-sidebar {
+    @apply relative z-20 flex min-h-0 flex-col rounded-2xl border border-slate-200 bg-white shadow-lg shadow-navy/10 lg:order-2 lg:overflow-hidden;
+  }
+
+  .territory-sidebar-head {
+    @apply flex h-[50px] shrink-0 items-center justify-between rounded-t-2xl border-b border-slate-200 bg-slate-50 px-4;
+  }
+
+  .territory-sidebar-head h3 {
+    @apply m-0 font-body text-xs font-bold uppercase tracking-[0.12em] text-slate-700;
+  }
+
+  .territory-toggle {
+    @apply rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-700 shadow-sm transition active:scale-95 lg:hidden;
+  }
+
+  .territory-panel {
+    @apply hidden flex-col p-3 lg:flex lg:min-h-0 lg:flex-1;
+  }
+
+  .territory-panel.is-open {
+    @apply absolute left-0 right-0 top-[calc(100%+0.5rem)] z-30 flex max-h-[60vh] rounded-2xl border border-slate-200 bg-white shadow-xl lg:static lg:max-h-none lg:rounded-none lg:border-0 lg:shadow-none;
+  }
+
+  .territory-search {
+    @apply mb-2.5 min-h-11 w-full min-w-0 shrink-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 shadow-none focus:border-navy focus:ring-2 focus:ring-navy/15;
+  }
+
+  .territory-list {
+    @apply min-h-0 flex-1 space-y-1 overflow-y-auto pr-1;
+  }
+
+  .localidad-item {
+    @apply w-full rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-navy;
+  }
+
+  .localidad-item.is-active {
+    @apply bg-navy text-white hover:bg-navy hover:text-white;
+  }
+
+  .territory-error {
+    @apply px-3 py-2 text-sm font-semibold text-red-700;
+  }
+
+  .territory-map-shell {
+    @apply relative z-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg shadow-navy/10 lg:order-1;
+  }
+
+  .territory-map {
+    @apply h-[380px] w-full bg-[#dfeef5] sm:h-[460px] lg:h-full;
+  }
+
+  .territory-map .leaflet-tile {
+    max-width: none !important;
+  }
+
+  .territory-map .leaflet-popup-content-wrapper,
+  .territory-map .leaflet-popup-tip {
+    background: #ffffff;
   }
 
   .join {
@@ -428,6 +501,10 @@
 }
 
 @media (max-width: 900px) {
+  .events-track .event {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+
   .burger {
     @apply block;
   }
@@ -446,6 +523,18 @@
 }
 
 @media (max-width: 480px) {
+  .events-track .event {
+    flex-basis: 100%;
+  }
+
+  .gallery-track {
+    @apply gap-3;
+  }
+
+  .gallery-track .gallery-item {
+    flex-basis: calc((100% - 1.5rem) / 3);
+  }
+
   .brand {
     @apply gap-2;
   }
@@ -468,6 +557,18 @@
 
   .social {
     @apply ml-0;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .gallery-track .gallery-item {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .gallery-track .gallery-item {
+    flex-basis: calc((100% - 3rem) / 4);
   }
 }
 

@@ -1,6 +1,6 @@
 # Agrupación Eva Perón – Sitio web
 
-Sitio estático en HTML, JavaScript y Tailwind CSS. La hoja final se compila antes de desplegar; la galería necesita un servidor local y no carga al abrir `index.html` con doble clic.
+Sitio estático en HTML, JavaScript y Tailwind CSS, publicado con GitHub Pages. Los encuentros y la galería se actualizan manualmente editando archivos JSON; no hay panel de administración ni credenciales dentro del sitio.
 
 ## Desarrollo local
 
@@ -11,21 +11,44 @@ npm ci
 npm run dev:css
 ```
 
-Con Tailwind en modo observación, abrí `index.html` con Live Server. Para generar una hoja optimizada de producción, ejecutá `npm run build:css`.
+Abrí `index.html` con Live Server (no con doble clic, porque el navegador bloquea `fetch` desde `file://`). Para compilar la hoja de producción:
 
-```
-agrupacion-eva-peron/
-├── index.html
-├── assets/
-│   ├── css/style.css
-│   ├── js/main.js        # preloader, menú, hero, contadores, formulario
-│   ├── js/galeria.js     # carrusel cronológico con filtros por año
-│   ├── data/galeria.json # fotos y videos por año (editar acá)
-│   └── img/              # imágenes propias (ej. img/2026/foto1.jpg)
-└── README.md
+```sh
+npm run build:css
 ```
 
-- Reemplazá los textos `[EDITAR]` por los oficiales.
-- Galería: agregá un objeto en `galeria.json` por cada foto/video. Se ordenan por fecha y se muestran en grupos de hasta tres, con filtros por año. Tipos: `image`, `video` (YouTube/Vimeo), `video-local` (.mp4).
-- Imágenes placeholder: picsum.photos. Cambialas por fotos reales o stock (Unsplash, Pexels).
-- El despliegue de GitHub Pages compila Tailwind automáticamente al actualizar `main`.
+## Cargar encuentros
+
+Editá `assets/data/eventos.json`. Cada objeto representa una tarjeta; agregá o quitá objetos para actualizar el slider. Ordenalos del más reciente al más antiguo:
+
+```json
+{
+  "year": 2026,
+  "place": "Resistencia, Chaco",
+  "title": "Nombre del encuentro",
+  "description": "Breve descripción.",
+  "image": "assets/img/mi-foto.jpg"
+}
+```
+
+Subí la foto a `assets/img/` y escribí su ruta en `image`. El slider muestra cuatro encuentros a la vez en escritorio y ajusta la cantidad en pantallas pequeñas.
+
+## Cargar la galería cronológica
+
+1. Subí cada imagen a `assets/img/`.
+2. Editá `assets/data/galeria.json`: agregá el grupo del año y un elemento por imagen con `src` y `title`.
+
+```json
+{
+  "year": 2026,
+  "items": [
+    { "src": "assets/img/encuentro.jpg", "title": "Título de la foto" }
+  ]
+}
+```
+
+La galería ordena las imágenes por año descendente y las muestra en un carrusel de cinco imágenes en escritorio y tres en móviles. La leyenda muestra el título y el año del grupo. Si usás fechas opcionales (`date` en formato `AAAA-MM-DD`), ordena las imágenes de ese año por fecha descendente.
+
+## Publicación
+
+El workflow de `.github/workflows/pages.yml` compila Tailwind y publica `index.html` y `assets/` en GitHub Pages cuando hay cambios en `main`.

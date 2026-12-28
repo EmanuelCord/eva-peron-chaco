@@ -5,10 +5,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: "pages"
@@ -17,6 +14,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,8 +30,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit dependencies
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
       - name: Build Tailwind CSS
         run: npm run build:css
+
+      - name: Prepare static site artifact
+        run: |
+          mkdir -p public/assets/css public/assets/js public/assets/data public/assets/img
+          cp index.html .nojekyll robots.txt _headers public/
+          cp assets/css/style.css public/assets/css/
+          cp assets/js/main.js assets/js/eventos.js assets/js/territorio.js public/assets/js/
+          cp assets/data/eventos.json assets/data/localidades.json public/assets/data/
+          find assets/img -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -exec cp {} public/assets/img/ \;
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -39,14 +52,18 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: public
 
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
+    permissions:
+      pages: write
+      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

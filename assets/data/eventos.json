@@ -1,0 +1,29 @@
+[
+  {
+    "year": 2026,
+    "place": "Makalle, Chaco",
+    "title": "Plenario Federal MDF",
+    "description": "Encuentro militante, planificación con referentes de cada barrio.",
+    "image": "assets/img/plenario-makalle.jpeg"
+  },
+  {
+    "year": 2026,
+    "place": "Avellaneda, Bs.As",
+    "title": "Plenario Federal MDF",
+    "description": "Plenario Federal MDF - Axel Kicillof.",
+    "image": "assets/img/plenario-mdf.jpeg"
+  },
+  {
+    "year": 2026,
+    "place": "San Martin, Chaco",
+    "title": "Encuentro Militante",
+    "description": "Encuentro Militante con Referentes de diferentes Espacios y Localidades",
+    "image": "assets/img/san-martin-2026.webp"
+  },
+  {
+    "year": 2025,
+    "place": "Buenos Aires",
+    "title": "Lealtad al Pueblo",
+    "image": "assets/img/lealtad.jpeg"
+  }
+]

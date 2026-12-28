@@ -1,4 +1,6 @@
-// Preloader
+'use strict';
+
+// ── Preloader ──
 window.addEventListener('load', () => document.getElementById('preloader').classList.add('hide'));
 
 // Navbar y botón "volver arriba"
@@ -53,10 +55,44 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: .4 });
 document.querySelectorAll('.reveal,.bar,.counter').forEach(el => io.observe(el));
 
-// Formulario "Sumate" (validación básica; conectá Formspree o Google Forms)
-document.getElementById('join-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target, msg = document.getElementById('join-msg');
-  if (!f.nombre.value.trim() || !f.contacto.value.trim()) { msg.textContent = 'Completá tu nombre y un medio de contacto.'; return; }
-  msg.textContent = '¡Gracias, ' + f.nombre.value.trim() + '! Te vamos a contactar.'; f.reset();
-});
+// ── Formularios ──
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_RE = /^\+?[\d\s\-()]{8,20}$/;
+
+const joinForm = document.getElementById('join-form');
+if (joinForm) {
+  joinForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    const msg = document.getElementById('join-msg');
+    const nombre = f.nombre.value.trim();
+    const contacto = f.contacto.value.trim();
+
+    if (nombre.length < 2 || nombre.length > 80) {
+      msg.textContent = 'Ingresá tu nombre y apellido (entre 2 y 80 caracteres).';
+      return;
+    }
+    if (contacto.length > 120 || (!EMAIL_RE.test(contacto) && !PHONE_RE.test(contacto))) {
+      msg.textContent = 'Ingresá un e-mail o número de WhatsApp válido.';
+      return;
+    }
+    msg.textContent = `¡Gracias, ${nombre}! Te vamos a contactar.`;
+    f.reset();
+  });
+}
+
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = e.target.email.value.trim();
+    const msg = document.getElementById('newsletter-msg');
+
+    if (email.length > 120 || !EMAIL_RE.test(email)) {
+      msg.textContent = 'Ingresá un e-mail válido.';
+      return;
+    }
+    msg.textContent = '¡Gracias por suscribirte!';
+    e.target.reset();
+  });
+}
